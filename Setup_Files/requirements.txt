@@ -1,0 +1,36 @@
+# KMS PROJECT - requirements and run notes
+# קובץ דרישות והרצה לפרויקט KMS
+#
+# External package required by the project / ספרייה חיצונית נדרשת:
+cryptography>=41.0.0
+#
+# Built into Python, no extra install needed / מובנה בפייתון, לא דורש התקנה:
+# - tkinter: graphical interface
+# - sqlite3: local database
+# - socket, threading, struct: client/server communication
+# - os, pathlib, shutil, logging: files and system utilities
+#
+# Minimum Python version / גרסת פייתון מינימלית:
+# - Python 3.8 or newer
+#
+# Install command / התקנה:
+#   python -m pip install -r Setup_Files/requirements.txt
+#
+# Run from the project folder / הרצה משורש הפרויקט:
+#   python Launchers/run_server.py
+#   python Launchers/run_client.py
+#
+# The run_server.py and run_client.py launchers also try to install missing
+# external packages into a local .kms_deps folder if the active Python does not
+# already have them. This avoids relying on a specific IDE/compiler setup.
+# קבצי ההפעלה ינסו להתקין חוסרים לתיקייה מקומית בשם .kms_deps, כדי שלא
+# תהיה תלות ב-IDE או compiler מסוים.
+#
+# Alternative direct run / הרצה ישירה אחרי התקנת הדרישות:
+#   python src/server/server_kms.py
+#   python src/client/client_gui.py
+#
+# The database is created automatically at data/kms_database.db.
+# If the data folder or database file is missing, the server creates a clean
+# empty database with all required tables on first run.
+# מסד הנתונים נוצר אוטומטית עם כל הטבלאות גם כשהוא ריק או חסר.

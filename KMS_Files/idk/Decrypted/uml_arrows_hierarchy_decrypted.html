@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>UML Arrows - Hierarchy Diagram</title>
+<style>
+  body { font-family: sans-serif; background: #fff; margin: 24px; }
+  svg text.th { font-size: 14px; font-weight: 500; fill: #2c2c2a; }
+  svg text.ts { font-size: 12px; font-weight: 400; fill: #5f5e5a; }
+  .c-teal rect  { fill: #E1F5EE; stroke: #0F6E56; }
+  .c-teal text  { fill: #085041; }
+  .c-blue rect  { fill: #E6F1FB; stroke: #185FA5; }
+  .c-blue text  { fill: #0C447C; }
+  .c-gray rect  { fill: #F1EFE8; stroke: #5F5E5A; }
+  .c-gray text  { fill: #2C2C2A; }
+  .c-purple rect { fill: #EEEDFE; stroke: #534AB7; }
+  .c-purple text { fill: #3C3489; }
+</style>
+</head>
+<body>
+<svg width="100%" viewBox="0 0 680 520" role="img">
+<title>UML class hierarchy arrows</title>
+<desc>Diagram showing different UML arrow types: inheritance and interface implementation</desc>
+<defs>
+  <marker id="inherit" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M1 1L11 6L1 11Z" fill="white" stroke="#444441" stroke-width="1.2"/>
+  </marker>
+  <marker id="iface" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M1 1L11 6L1 11Z" fill="white" stroke="#185FA5" stroke-width="1.2"/>
+  </marker>
+</defs>
+
+<!-- כותרות -->
+<text class="th" x="340" y="30" text-anchor="middle">סוגי חצים ב-UML</text>
+
+<!-- דוגמה 1: הורשה -->
+<rect x="40" y="45" width="280" height="1" fill="#d3d1c7"/>
+<text class="ts" x="180" y="62" text-anchor="middle">הורשה — extends</text>
+<g class="c-teal">
+  <rect x="100" y="72" width="160" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="180" y="98" text-anchor="middle" dominant-baseline="central">Animal</text>
+</g>
+<line x1="180" y1="160" x2="180" y2="118" stroke="#444441" stroke-width="1.5" marker-end="url(#inherit)"/>
+<g class="c-gray">
+  <rect x="100" y="160" width="160" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="180" y="186" text-anchor="middle" dominant-baseline="central">Dog</text>
+</g>
+<rect x="60" y="220" width="240" height="56" rx="8" fill="none" stroke="#d3d1c7" stroke-width="0.5"/>
+<text class="ts" x="80" y="240">קו רצוף + ראש חץ ריק</text>
+<text class="ts" x="80" y="258">= הורשה (extends)</text>
+<text class="ts" x="80" y="272" font-style="italic">Dog יורש מ-Animal</text>
+
+<!-- דוגמה 2: ממשק -->
+<rect x="360" y="45" width="280" height="1" fill="#d3d1c7"/>
+<text class="ts" x="500" y="62" text-anchor="middle">ממשק — implements</text>
+<g class="c-blue">
+  <rect x="420" y="72" width="160" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="500" y="91" text-anchor="middle" dominant-baseline="central">«interface»</text>
+  <text class="th" x="500" y="107" text-anchor="middle" dominant-baseline="central">Flyable</text>
+</g>
+<line x1="500" y1="160" x2="500" y2="118" stroke="#185FA5" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#iface)"/>
+<g class="c-gray">
+  <rect x="420" y="160" width="160" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="500" y="186" text-anchor="middle" dominant-baseline="central">Bird</text>
+</g>
+<rect x="380" y="220" width="240" height="56" rx="8" fill="none" stroke="#d3d1c7" stroke-width="0.5"/>
+<text class="ts" x="400" y="240">קו מקווקו + ראש חץ ריק</text>
+<text class="ts" x="400" y="258">= ממשק (implements)</text>
+<text class="ts" x="400" y="272" font-style="italic">Bird מיישם Flyable</text>
+
+<!-- תרשים מלא: שאלה 10 -->
+<rect x="40" y="295" width="600" height="1" fill="#d3d1c7"/>
+<text class="th" x="340" y="316" text-anchor="middle">תרשים שאלה 10 — גן החיות</text>
+<g class="c-teal">
+  <rect x="270" y="328" width="140" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="340" y="354" text-anchor="middle" dominant-baseline="central">Animal</text>
+</g>
+<line x1="140" y1="430" x2="280" y2="374" stroke="#444441" stroke-width="1.5" marker-end="url(#inherit)"/>
+<g class="c-gray">
+  <rect x="60" y="430" width="160" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="140" y="456" text-anchor="middle" dominant-baseline="central">Bird</text>
+</g>
+<line x1="340" y1="430" x2="340" y2="374" stroke="#444441" stroke-width="1.5" marker-end="url(#inherit)"/>
+<g class="c-gray">
+  <rect x="260" y="430" width="160" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="340" y="456" text-anchor="middle" dominant-baseline="central">Fish</text>
+</g>
+<line x1="560" y1="430" x2="400" y2="374" stroke="#444441" stroke-width="1.5" marker-end="url(#inherit)"/>
+<g class="c-gray">
+  <rect x="480" y="430" width="160" height="44" rx="8" stroke-width="0.5"/>
+  <text class="th" x="560" y="456" text-anchor="middle" dominant-baseline="central">Snake</text>
+</g>
+<line x1="140" y1="500" x2="140" y2="476" stroke="#444441" stroke-width="1.5" marker-end="url(#inherit)"/>
+<g class="c-purple">
+  <rect x="60" y="476" width="160" height="40" rx="8" stroke-width="0.5"/>
+  <text class="th" x="140" y="499" text-anchor="middle" dominant-baseline="central">Parrot</text>
+</g>
+</svg>
+</body>
+</html>
